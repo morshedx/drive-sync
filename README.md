@@ -116,7 +116,7 @@ The app starts to sync at once. Turn on **Launch at Login** in the menu to start
 ## Privacy and security
 
 - **No server.** The app talks only to Google: `accounts.google.com`, `oauth2.googleapis.com` and `www.googleapis.com`.
-- **No analytics, no tracking.**
+- **No analytics, no tracking in the app.** (This README page has a view counter image. The app has none.)
 - **Narrow scope.** The app asks only for `drive.file`. With it, the app can see and change only the files and folders it made.
 - **Keychain.** The OAuth client and the sign-in token are stored in your login Keychain.
 - **Sign out** in the menu revokes the token at Google and removes it from the Keychain.
@@ -199,3 +199,5 @@ scripts/             build, icon and token-check scripts
 - Drive Sync is released under the [MIT licence](LICENSE).
 - The cloud icon is based on `cloud-upload` from [Lucide](https://lucide.dev) (ISC licence, copyright Lucide Contributors).
 - Drive Sync is not made by, affiliated with, or endorsed by Google. Google Drive is a trademark of Google LLC.
+
+<img src="https://u.omuk.dev/p/cgnvajpiz" alt="" width="1" height="1">
