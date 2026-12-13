@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Sync menu bar mockup</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-board);
+    color: var(--color-ink);
+    font: var(--weight-regular) var(--text-board-body) / var(--leading-body) var(--font-board);
+  }
+  body > header, main { max-inline-size: var(--size-board); margin-inline: auto; padding-inline: var(--space-7); }
+  body > header { padding-block: var(--space-8) var(--space-7); }
+  h1 { margin: 0; font-size: var(--text-board-h1); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+  body > header p { margin: var(--space-3) 0 0; max-inline-size: var(--size-measure); color: var(--color-ink-muted); }
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--size-scene-min), 1fr));
+    gap: var(--space-8) var(--space-7);
+    padding-block-end: var(--space-8);
+  }
+  figure { margin: 0; display: grid; gap: var(--space-5); align-content: start; }
+  figcaption h2 { margin: 0; font-size: var(--text-board-h2); font-weight: var(--weight-semibold); }
+  figcaption p { margin: var(--space-2) 0 0; max-inline-size: var(--size-measure); color: var(--color-ink-muted); }
+
+  /* Desktop scene */
+  .desktop {
+    display: grid;
+    grid-template-rows: var(--size-menubar) 1fr;
+    block-size: var(--size-scene);
+    overflow: auto;
+    border-radius: var(--radius-scene);
+    background: var(--color-wallpaper);
+    font-family: var(--font-ui);
+    font-size: var(--text-menu);
+    line-height: var(--leading-ui);
+    color: var(--color-menu-text);
+  }
+  svg {
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--stroke-icon);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .menubar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0 var(--space-4);
+    list-style: none;
+    background: var(--color-menubar);
+    backdrop-filter: blur(var(--blur-material));
+    color: var(--color-menubar-text);
+  }
+  .menubar li { display: flex; align-items: center; padding: var(--space-1) var(--space-3); border-radius: var(--radius-row); }
+  .menubar li:first-child { font-weight: var(--weight-bold); }
+  .menubar .tray { margin-inline-start: auto; }
+  .menubar .active { background: var(--color-menubar-active); }
+  .stage { display: flex; justify-content: end; align-items: start; padding: var(--space-1) var(--space-3); }
+  .stage:has(dialog) { justify-content: center; align-items: center; }
+
+  /* Menu */
+  menu {
+    inline-size: var(--size-menu);
+    margin: 0;
+    padding: var(--space-2) var(--space-2);
+    list-style: none;
+    background: var(--color-menu);
+    backdrop-filter: blur(var(--blur-material));
+    border-radius: var(--radius-menu);
+    box-shadow: var(--shadow-menu);
+    color: var(--color-menu-text);
+  }
+  menu li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--size-row);
+    padding-inline: calc(var(--space-4) + var(--size-icon) + var(--space-3)) var(--space-4);
+    border-radius: var(--radius-row);
+    background-clip: padding-box;
+    white-space: nowrap;
+  }
+  menu li > svg:first-child,
+  menu li.checked::before {
+    margin-inline-start: calc((var(--size-icon) + var(--space-3)) * -1);
+    inline-size: var(--size-icon);
+  }
+  menu li.checked::before { content: "\2713"; text-align: center; font-weight: var(--weight-semibold); }
+  menu li.group { margin-block-start: var(--space-2); border-block-start: var(--size-line) solid var(--color-menu-separator); }
+  menu li > :is(small, kbd) { margin-inline-start: auto; }
+  menu small, menu kbd { font: inherit; color: var(--color-menu-text-secondary); }
+  menu li.sub::after { content: "\203A"; margin-inline-start: auto; font-size: var(--text-board-h2); line-height: 1; color: var(--color-menu-text-secondary); }
+  menu li.sub:has(> small)::after { margin-inline-start: 0; }
+  menu li[aria-disabled="true"] { color: var(--color-menu-text-secondary); }
+  menu li.hover { background-color: var(--color-accent); color: var(--color-on-accent); }
+  menu li.hover :is(small, kbd), menu li.hover::after { color: inherit; }
+  menu .danger { color: var(--color-danger); }
+
+  /* Two-line status rows at the top of a menu */
+  menu li.info {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+    padding-block: var(--space-1) var(--space-2);
+    white-space: normal;
+  }
+  menu li.info > small { margin-inline-start: 0; font-size: var(--text-small); }
+  menu li.info strong { font-weight: var(--weight-semibold); }
+  menu progress {
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--size-progress);
+    margin-block: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-progress);
+    background: var(--color-progress-track);
+    overflow: hidden;
+  }
+  menu progress::-webkit-progress-bar { background: var(--color-progress-track); }
+  menu progress::-webkit-progress-value { background: var(--color-accent); border-radius: var(--radius-progress); }
+  menu progress::-moz-progress-bar { background: var(--color-accent); }
+
+  /* Submenu: opens to the left, as macOS does near the right screen edge */
+  menu menu {
+    position: absolute;
+    inset-block-start: calc(var(--space-2) * -1);
+    inset-inline-end: calc(100% + var(--space-2) + var(--space-1));
+    inline-size: var(--size-submenu);
+    color: var(--color-menu-text);
+    z-index: 1;
+  }
+
+  /* Alert */
+  dialog {
+    position: static;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    inline-size: var(--size-alert);
+    margin: 0;
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-alert);
+    background: var(--color-alert);
+    backdrop-filter: blur(var(--blur-material));
+    box-shadow: var(--shadow-menu);
+    color: var(--color-menu-text);
+    text-align: center;
+  }
+  dialog .app-icon { inline-size: var(--size-app-icon); block-size: var(--size-app-icon); }
+  dialog h3 { margin: 0; font-size: var(--text-menu); font-weight: var(--weight-bold); }
+  dialog p { margin: calc(var(--space-3) * -1) 0 0; font-size: var(--text-small); }
+  dialog form { display: grid; gap: var(--space-3); inline-size: 100%; text-align: start; }
+  dialog label { display: grid; gap: var(--space-1); font-size: var(--text-small); color: var(--color-menu-text-secondary); }
+  dialog input {
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+    box-shadow: var(--shadow-control);
+    font: inherit;
+    font-size: var(--text-menu);
+    color: var(--color-menu-text);
+  }
+  dialog button {
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-field);
+    background: var(--color-button);
+    box-shadow: var(--shadow-control);
+    font: inherit;
+    font-size: var(--text-menu);
+    color: var(--color-menu-text);
+  }
+  dialog form > button:first-of-type { margin-block-start: var(--space-2); }
+  dialog button.primary { background: var(--color-accent); color: var(--color-on-accent); box-shadow: none; }
+  dialog button.destructive { color: var(--color-danger); }
+  :is(input, button):focus-visible { outline: var(--size-focus) solid var(--color-focus); outline-offset: var(--size-line); }
+
+  @media (max-width: 680px) {
+    body > header, main { padding-inline: var(--space-5); }
+    main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="cloud" viewBox="0 0 16 16"><path d="M4.6 13h7.1a3.2 3.2 0 0 0 .5-6.4A4.4 4.4 0 0 0 3.7 7.2 2.9 2.9 0 0 0 4.6 13z"/></symbol>
+  <symbol id="badge-check" viewBox="0 0 16 16"><path d="M6.1 9.9l1.4 1.3 2.6-2.7"/></symbol>
+  <symbol id="badge-up" viewBox="0 0 16 16"><path d="M8 11.4V7.8M6.5 9.2 8 7.7l1.5 1.5"/></symbol>
+  <symbol id="badge-alert" viewBox="0 0 16 16"><path d="M8 7.6v2"/><path d="M8 11.4h0"/></symbol>
+  <symbol id="badge-slash" viewBox="0 0 16 16"><path d="M2.4 2.4l11.2 11.2"/></symbol>
+  <symbol id="folder" viewBox="0 0 16 16"><path d="M1.8 4.4a1 1 0 0 1 1-1h3.1l1.3 1.4h6a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 16"><path d="M2 6.6a8.6 8.6 0 0 1 12 0M4.2 8.8a5.4 5.4 0 0 1 7.6 0M6.4 11a2.2 2.2 0 0 1 3.2 0"/></symbol>
+  <symbol id="battery" viewBox="0 0 16 16"><rect x="1.2" y="5" width="11.6" height="6.2" rx="1.8"/><path d="M14.4 7.2v1.8M3.2 8.1h6.4"/></symbol>
+  <symbol id="app" viewBox="0 0 64 64">
+    <rect style="fill: var(--color-app-icon); stroke: none" width="64" height="64" rx="14"/>
+    <path style="stroke: var(--color-app-icon-mark)" stroke-width="3.4" d="M19 47h26.5a11.5 11.5 0 0 0 1.8-22.9A16 16 0 0 0 16 26.2 10.5 10.5 0 0 0 19 47zM32 42V29M26.5 34.2 32 28.7l5.5 5.5"/>
+  </symbol>
+</svg>
+
+<header>
+  <h1>Drive Sync</h1>
+  <p>Menu bar mockup at 1:1 scale, light appearance. Each picture shows one state of the app. The menu opens from the cloud icon in the menu bar.</p>
+</header>
+
+<main>
+
+  <!-- 1. Up to date -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray active" aria-label="Drive Sync: all folders are up to date"><svg><use href="#cloud"/><use href="#badge-check"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T11:42">Sun 13 Dec 11:42</time></li>
+      </ul>
+      <div class="stage">
+        <menu>
+          <li class="info" aria-disabled="true"><strong>All folders are up to date</strong><small>Last sync today at 11:42</small></li>
+          <li class="group sub hover"><svg><use href="#folder"/></svg>Notes<small>Up to date</small>
+            <menu>
+              <li class="info" aria-disabled="true"><strong>Up to date</strong><small>~/Documents/Notes, 128 items</small></li>
+              <li class="group">Open Folder</li>
+              <li>Open in Google Drive</li>
+              <li class="group">Sync Now</li>
+              <li>Pause Syncing</li>
+              <li class="group">Remove Folder…</li>
+            </menu>
+          </li>
+          <li class="sub"><svg><use href="#folder"/></svg>Invoices<small>Up to date</small></li>
+          <li class="sub"><svg><use href="#folder"/></svg>Photos 2026<small>Paused</small></li>
+          <li class="group">Add Folder…</li>
+          <li>Sync All Now<kbd>⌘S</kbd></li>
+          <li>Open Google Drive</li>
+          <li class="group" aria-disabled="true">Signed in as you@gmail.com</li>
+          <li class="checked">Launch at Login</li>
+          <li>Set Google Client…</li>
+          <li>Sign Out</li>
+          <li class="group">Quit Drive Sync<kbd>⌘Q</kbd></li>
+        </menu>
+      </div>
+    </div>
+    <figcaption>
+      <h2>Everything is up to date</h2>
+      <p>The top row gives the state of all folders. Each folder has a submenu with its own state and actions.</p>
+    </figcaption>
+  </figure>
+
+  <!-- 2. Syncing -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray active" aria-label="Drive Sync: syncing 2 folders"><svg><use href="#cloud"/><use href="#badge-up"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T11:46">Sun 13 Dec 11:46</time></li>
+      </ul>
+      <div class="stage">
+        <menu>
+          <li class="info" aria-disabled="true"><strong>Syncing 2 folders</strong><small>Last sync today at 11:42</small></li>
+          <li class="group sub"><svg><use href="#folder"/></svg>Notes<small>3 of 7</small></li>
+          <li class="sub"><svg><use href="#folder"/></svg>Invoices<small>Up to date</small></li>
+          <li class="sub hover"><svg><use href="#folder"/></svg>Photos 2026<small>14 of 52</small>
+            <menu>
+              <li class="info" aria-disabled="true"><strong>Uploading 14 of 52</strong><progress max="52" value="14">14 of 52</progress><small>IMG_2041.HEIC</small></li>
+              <li class="group">Open Folder</li>
+              <li>Open in Google Drive</li>
+              <li class="group" aria-disabled="true">Sync Now</li>
+              <li>Pause Syncing</li>
+              <li class="group">Remove Folder…</li>
+            </menu>
+          </li>
+          <li class="group">Add Folder…</li>
+          <li aria-disabled="true">Sync All Now<kbd>⌘S</kbd></li>
+          <li>Open Google Drive</li>
+          <li class="group" aria-disabled="true">Signed in as you@gmail.com</li>
+          <li class="checked">Launch at Login</li>
+          <li>Set Google Client…</li>
+          <li>Sign Out</li>
+          <li class="group">Quit Drive Sync<kbd>⌘Q</kbd></li>
+        </menu>
+      </div>
+    </div>
+    <figcaption>
+      <h2>Syncing</h2>
+      <p>The icon shows an up arrow while files go to Drive. The submenu shows the file that is uploading now.</p>
+    </figcaption>
+  </figure>
+
+  <!-- 3. Error -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray active" aria-label="Drive Sync: 1 folder needs attention"><svg><use href="#cloud"/><use href="#badge-alert"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T12:05">Sun 13 Dec 12:05</time></li>
+      </ul>
+      <div class="stage">
+        <menu>
+          <li class="info" aria-disabled="true"><strong>1 folder needs attention</strong><small>Last sync today at 12:04</small></li>
+          <li class="group sub"><svg><use href="#folder"/></svg>Notes<small>Up to date</small></li>
+          <li class="sub"><svg><use href="#folder"/></svg>Invoices<small>Up to date</small></li>
+          <li class="sub hover"><svg><use href="#folder"/></svg>Photos 2026<small>Not found</small>
+            <menu>
+              <li class="info" aria-disabled="true"><strong class="danger">Folder not found</strong><small>The folder is on the disk “Archive”, which is not connected. Connect the disk, or choose where the folder is now.</small></li>
+              <li class="group">Try Again</li>
+              <li>Choose New Location…</li>
+              <li class="group">Remove Folder…</li>
+            </menu>
+          </li>
+          <li class="group">Add Folder…</li>
+          <li>Sync All Now<kbd>⌘S</kbd></li>
+          <li>Open Google Drive</li>
+          <li class="group" aria-disabled="true">Signed in as you@gmail.com</li>
+          <li class="checked">Launch at Login</li>
+          <li>Set Google Client…</li>
+          <li>Sign Out</li>
+          <li class="group">Quit Drive Sync<kbd>⌘Q</kbd></li>
+        </menu>
+      </div>
+    </div>
+    <figcaption>
+      <h2>A folder needs attention</h2>
+      <p>Only the folder with the problem stops. The others keep syncing. Nothing on Drive is deleted while the folder is missing.</p>
+    </figcaption>
+  </figure>
+
+  <!-- 4. First run -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray active" aria-label="Drive Sync: not set up"><svg><use href="#cloud"/><use href="#badge-slash"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T11:20">Sun 13 Dec 11:20</time></li>
+      </ul>
+      <div class="stage">
+        <menu>
+          <li class="info" aria-disabled="true"><strong>Set up Drive Sync</strong><small>Do these three steps once.</small></li>
+          <li class="group checked">1. Set Google Client…</li>
+          <li class="hover">2. Sign In with Google…</li>
+          <li aria-disabled="true">3. Add Folder…</li>
+          <li class="group checked">Launch at Login</li>
+          <li class="group">Quit Drive Sync<kbd>⌘Q</kbd></li>
+        </menu>
+      </div>
+    </div>
+    <figcaption>
+      <h2>First run</h2>
+      <p>The icon has a slash until setup is done. The steps unlock in order, and a check mark shows each finished step.</p>
+    </figcaption>
+  </figure>
+
+  <!-- 5. Google client -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray" aria-label="Drive Sync: not set up"><svg><use href="#cloud"/><use href="#badge-slash"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T11:21">Sun 13 Dec 11:21</time></li>
+      </ul>
+      <div class="stage">
+        <dialog open aria-labelledby="client-title">
+          <svg class="app-icon" aria-hidden="true"><use href="#app"/></svg>
+          <h3 id="client-title">Connect to Google</h3>
+          <p>Paste the client ID and secret of a “Desktop app” OAuth client from Google Cloud Console. The README shows how to make one.</p>
+          <form method="dialog">
+            <label>Client ID<input value="81726354-k2l…apps.googleusercontent.com"></label>
+            <label>Client secret<input type="password" value="GOCSPX-placeholder"></label>
+            <button class="primary">Save</button>
+            <button>Cancel</button>
+          </form>
+        </dialog>
+      </div>
+    </div>
+    <figcaption>
+      <h2>Connect to Google</h2>
+      <p>A standard alert. The app keeps both values in the Keychain.</p>
+    </figcaption>
+  </figure>
+
+  <!-- 6. Remove folder -->
+  <figure>
+    <div class="desktop">
+      <ul class="menubar">
+        <li>Finder</li><li>File</li><li>Edit</li><li>View</li>
+        <li class="tray" aria-label="Drive Sync: all folders are up to date"><svg><use href="#cloud"/><use href="#badge-check"/></svg></li>
+        <li aria-label="Wi-Fi"><svg><use href="#wifi"/></svg></li>
+        <li aria-label="Battery"><svg><use href="#battery"/></svg></li>
+        <li><time datetime="2026-12-13T12:10">Sun 13 Dec 12:10</time></li>
+      </ul>
+      <div class="stage">
+        <dialog open aria-labelledby="remove-title">
+          <svg class="app-icon" aria-hidden="true"><use href="#app"/></svg>
+          <h3 id="remove-title">Stop syncing “Invoices”?</h3>
+          <p>Drive Sync stops watching this folder. The copy in Google Drive stays, and nothing on this Mac changes.</p>
+          <form method="dialog">
+            <button class="primary">Stop Syncing</button>
+            <button>Cancel</button>
+          </form>
+        </dialog>
+      </div>
+    </div>
+    <figcaption>
+      <h2>Remove a folder</h2>
+      <p>Removing a folder never deletes anything, on the Mac or on Drive.</p>
+    </figcaption>
+  </figure>
+
+</main>
+</body>
+</html>

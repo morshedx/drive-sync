@@ -1,0 +1,6 @@
+.build/
+build/
+.swiftpm/
+.DS_Store
+# Icon experiments: some use Drive-like marks or point to local files. Kept on this Mac only.
+design/explorations/

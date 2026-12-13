@@ -1,0 +1,206 @@
+/* Drive Sync design tokens. Every colour, font, size, radius and space comes from here. */
+:root {
+  /* Board */
+  --color-board: #E4E6E1;
+  --color-ink: #1C2220;
+  --color-ink-muted: #56605B;
+  --color-wallpaper: #2E4A4C;
+
+  /* macOS light materials */
+  --color-menubar: rgb(246 246 246 / 0.74);
+  --color-menubar-text: #1D1D1F;
+  --color-menubar-active: rgb(0 0 0 / 0.12);
+  --color-menu: rgb(240 240 240 / 0.86);
+  --color-menu-border: rgb(0 0 0 / 0.18);
+  --color-menu-shadow: rgb(0 0 0 / 0.32);
+  --color-menu-text: rgb(0 0 0 / 0.86);
+  --color-menu-text-secondary: rgb(0 0 0 / 0.5);
+  --color-menu-separator: rgb(0 0 0 / 0.1);
+  --color-accent: #007AFF;
+  --color-on-accent: #FFFFFF;
+  --color-danger: #D70015;
+  --color-progress-track: rgb(0 0 0 / 0.1);
+  --color-alert: rgb(236 236 236 / 0.94);
+  --color-field: #FFFFFF;
+  --color-field-border: rgb(0 0 0 / 0.16);
+  --color-button: #FFFFFF;
+  --color-focus: rgb(0 122 255 / 0.5);
+  --color-app-icon: #1F6B72;
+  --color-app-icon-mark: #FFFFFF;
+
+  /* App icon materials */
+  --color-board-dark: #1E2124;
+  --icon-teal-top: #2A9DA3;
+  --icon-teal-bottom: #0A4750;
+  --icon-cloud-top: #FFFFFF;
+  --icon-cloud-bottom: #CFEBEE;
+  --icon-night-top: #30353D;
+  --icon-night-bottom: #0E1013;
+  --icon-glow-top: #7DEBDD;
+  --icon-glow-bottom: #1E9DB2;
+  --icon-light-top: #FFFFFF;
+  --icon-light-bottom: #DFE3E7;
+  --icon-folder-back-top: #5BA8EA;
+  --icon-folder-back-bottom: #2F7DD3;
+  --icon-folder-front-top: #8CCBF8;
+  --icon-folder-front-bottom: #4796E4;
+  --icon-folder-emboss: #2C76C6;
+  --icon-emboss-light: rgb(255 255 255 / 0.5);
+  --icon-sheen: rgb(255 255 255 / 0.24);
+  --icon-sheen-end: rgb(255 255 255 / 0);
+  --icon-edge-light: rgb(255 255 255 / 0.16);
+  --icon-edge-dark: rgb(0 0 0 / 0.08);
+  --icon-shadow: rgb(0 0 0 / 0.32);
+  --icon-glyph-shadow: rgb(0 30 36 / 0.4);
+  --icon-glow: rgb(80 220 210 / 0.55);
+  /* Drive-like palette: own shades, near the Drive colours, not Google's exact brand values */
+  --icon-tri-green: #1FA463;
+  --icon-tri-yellow: #FFC83D;
+  --icon-tri-blue: #3F86F2;
+  --icon-tri-arrow: #FFFFFF;
+  --icon-tri-ink: #4A4F55;
+  --icon-tri-shadow: rgb(20 40 70 / 0.28);
+  --icon-tri-green-light: #2CC077;
+  --icon-tri-green-dark: #138A4E;
+  --icon-tri-yellow-light: #FFD65C;
+  --icon-tri-yellow-dark: #F3AB18;
+  --icon-tri-blue-light: #5C9CF8;
+  --icon-tri-blue-dark: #2A6CD8;
+  /* Folder materials */
+  --icon-folder-light-back-top: #C9D0D9;
+  --icon-folder-light-back-bottom: #A9B3BF;
+  --icon-folder-light-front-top: #FCFDFE;
+  --icon-folder-light-front-bottom: #E1E6EC;
+  --icon-folder-graphite-back-top: #575D66;
+  --icon-folder-graphite-back-bottom: #383C43;
+  --icon-folder-graphite-front-top: #767D87;
+  --icon-folder-graphite-front-bottom: #464B53;
+  --icon-paper: #FFFFFF;
+  --icon-paper-edge: rgb(0 0 0 / 0.1);
+  --icon-front-highlight: rgb(255 255 255 / 0.75);
+  --icon-front-highlight-dark: rgb(255 255 255 / 0.28);
+  --icon-folder-shadow: rgb(0 0 0 / 0.3);
+  --icon-emblem-shadow: rgb(0 0 0 / 0.2);
+  --icon-badge: #FFFFFF;
+
+  /* Muted icon palettes: tile top, tile bottom, cloud top, cloud bottom */
+  --pal-dusk-top: #4E5A82;
+  --pal-dusk-bottom: #1F253C;
+  --pal-dusk-cloud-top: #FBF7EE;
+  --pal-dusk-cloud-bottom: #E4DCCB;
+  --pal-plum-top: #6B4A63;
+  --pal-plum-bottom: #2B1C28;
+  --pal-plum-cloud-top: #FCF4F1;
+  --pal-plum-cloud-bottom: #E8D6D0;
+  --pal-olive-top: #6A6E47;
+  --pal-olive-bottom: #2A2D1B;
+  --pal-olive-cloud-top: #FAF6E9;
+  --pal-olive-cloud-bottom: #E3DDC4;
+  --pal-brass-top: #45403B;
+  --pal-brass-bottom: #161412;
+  --pal-brass-cloud-top: #F1DEB3;
+  --pal-brass-cloud-bottom: #B99257;
+
+  /* Nested (Home-style) icon: light tile, four layers from dark (outer) to light (inner) */
+  --nest-tile-top: #FBFBFC;
+  --nest-tile-bottom: #E8E9EC;
+  --nest-tile-edge: rgb(0 0 0 / 0.07);
+  --nest-layer-edge: rgb(255 255 255 / 0.4);
+  --nest-layer-shadow: rgb(30 30 50 / 0.22);
+  --nest-dusk-1: #3F4B7A;
+  --nest-dusk-2: #5E6B9E;
+  --nest-dusk-3: #919CC6;
+  --nest-dusk-4: #DCE1F2;
+  --nest-plum-1: #5F3E58;
+  --nest-plum-2: #87607E;
+  --nest-plum-3: #B596AC;
+  --nest-plum-4: #EEDFE8;
+  --nest-brass-1: #9C6E36;
+  --nest-brass-2: #BF8F50;
+  --nest-brass-3: #DAB77C;
+  --nest-brass-4: #F6E8C6;
+
+  /* Home-style material icon: frosted light tile, one solid glyph with depth */
+  --hs-tile-top: #FAFAFB;
+  --hs-tile-bottom: #E4E5E9;
+  --hs-tile-rim: rgb(255 255 255 / 0.95);
+  --hs-tile-edge: rgb(0 0 0 / 0.08);
+  --hs-glyph-top: #A3ACD6;
+  --hs-glyph-mid: #6672A8;
+  --hs-glyph-bottom: #3A4472;
+  --hs-glyph-shadow: rgb(40 48 96 / 0.38);
+  --hs-glyph-spec: rgb(255 255 255 / 0.75);
+  --hs-glyph-spec-end: rgb(255 255 255 / 0);
+  --hs-core: #F4F5FB;
+  --hs-core-shadow: rgb(20 26 60 / 0.35);
+
+  /* Fonts */
+  --font-ui: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-board: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+
+  /* Type scale */
+  --text-small: 11px;
+  --text-menu: 13px;
+  --text-board-body: 14px;
+  --text-board-h2: 17px;
+  --text-board-h1: 34px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.15;
+  --leading-ui: 1.3;
+  --leading-body: 1.45;
+
+  /* Radius */
+  --radius-row: 5px;
+  --radius-field: 6px;
+  --radius-menu: 10px;
+  --radius-alert: 14px;
+  --radius-scene: 12px;
+  --radius-app-icon: 14px;
+  --radius-progress: 3px;
+
+  /* Space */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 10px;
+  --space-5: 14px;
+  --space-6: 20px;
+  --space-7: 32px;
+  --space-8: 56px;
+
+  /* Sizes */
+  --size-line: 1px;
+  --size-hairline: 0.5px;
+  --size-focus: 3px;
+  --size-icon: 16px;
+  --size-menubar: 24px;
+  --size-row: 22px;
+  --size-progress: 6px;
+  --size-menu: 272px;
+  --size-submenu: 252px;
+  --size-alert: 268px;
+  --size-app-icon: 64px;
+  --size-scene: 480px;
+  --size-scene-min: 600px;
+  --size-board: 1380px;
+  --size-measure: 60ch;
+  --size-icon-hero: 320px;
+  --size-icon-128: 128px;
+  --size-icon-64: 64px;
+  --size-icon-32: 32px;
+  --size-icon-16: 16px;
+  --size-menubar-icon: 18px;
+  --color-menubar-dark: rgb(30 30 32 / 0.82);
+  --color-menubar-dark-text: #F5F5F7;
+  --motion-upload: 1.2s;
+  --motion-upload-lift: -1.4px;
+  --stroke-icon: 1.3;
+
+  /* Effects */
+  --blur-material: 30px;
+  --shadow-menu: 0 10px 32px var(--color-menu-shadow), 0 0 0 var(--size-hairline) var(--color-menu-border);
+  --shadow-control: 0 0 0 var(--size-hairline) var(--color-field-border), 0 1px 1px var(--color-menu-separator);
+}

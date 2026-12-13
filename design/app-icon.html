@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Sync app icon and states</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-board);
+    color: var(--color-ink);
+    font: var(--weight-regular) var(--text-board-body) / var(--leading-body) var(--font-board);
+  }
+  body > header, main { max-inline-size: var(--size-board); margin-inline: auto; padding-inline: var(--space-7); }
+  body > header { padding-block: var(--space-8) var(--space-7); }
+  h1 { margin: 0; font-size: var(--text-board-h1); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+  h2 { margin: 0 0 var(--space-5); font-size: var(--text-board-h2); font-weight: var(--weight-semibold); }
+  body > header p { margin: var(--space-3) 0 0; max-inline-size: var(--size-measure); color: var(--color-ink-muted); }
+  main { display: grid; gap: var(--space-8); padding-block-end: var(--space-8); }
+  .app { inline-size: var(--size-icon-hero); block-size: var(--size-icon-hero); }
+
+  .states {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--size-icon-128) + var(--space-8)), 1fr));
+    gap: var(--space-7) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .states li { display: grid; gap: var(--space-3); justify-items: start; }
+  .states .tile { inline-size: var(--size-icon-128); block-size: var(--size-icon-128); }
+  .states strong { font-weight: var(--weight-semibold); }
+  .states p { margin: 0; color: var(--color-ink-muted); }
+
+  /* Menu bar previews: the icon is a template image, so it is black on a light bar and white on a dark bar. */
+  .bar {
+    display: flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-row);
+    background: var(--color-menubar);
+    color: var(--color-menubar-text);
+  }
+  .bar.dark { background: var(--color-menubar-dark); color: var(--color-menubar-dark-text); }
+  .bar svg { inline-size: var(--size-menubar-icon); block-size: var(--size-menubar-icon); }
+  .bars { display: flex; gap: var(--space-3); }
+
+  .defs { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+  .tile-top { stop-color: var(--hs-tile-top); }
+  .tile-bottom { stop-color: var(--hs-tile-bottom); }
+  .shadow-tile { flood-color: var(--icon-shadow); }
+  .tile-rim { fill: none; stroke: var(--hs-tile-rim); stroke-width: 8; }
+  .tile-edge { fill: none; stroke: var(--hs-tile-edge); stroke-width: 3; }
+  /* Lucide look: 24-unit grid, 2-unit stroke, round caps and joins */
+  .line { fill: none; stroke: var(--line-colour, currentColor); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .on-tile { --line-colour: var(--hs-glyph-bottom); }
+
+  /* The upload arrow moves up and down while files upload, like the menu bar icon in the app. */
+  @keyframes lift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(var(--motion-upload-lift)); }
+  }
+  .moving { animation: lift var(--motion-upload) ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .moving { animation: none; } }
+
+  /* ?render: only the app icon, full size, for scripts/make-icon.sh */
+  body.render { background: transparent; }
+  body.render > header, body.render h2, body.render .states-section { display: none; }
+  body.render main { display: block; max-inline-size: none; padding: 0; }
+  body.render .app { display: block; inline-size: 100vw; block-size: 100vh; }
+</style>
+</head>
+<body>
+<script>if (location.search.includes("render")) document.body.classList.add("render");</script>
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-tile" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop class="tile-top" offset="0"/><stop class="tile-bottom" offset="1"/></linearGradient>
+    <filter id="f-tile" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow class="shadow-tile" dx="0" dy="14" stdDeviation="16"/></filter>
+    <clipPath id="tile-clip"><path class="squircle"/></clipPath>
+
+    <symbol id="tile" viewBox="0 0 1024 1024">
+      <path class="squircle" filter="url(#f-tile)" style="fill: url(#g-tile)"/>
+      <path class="squircle tile-rim" clip-path="url(#tile-clip)"/>
+      <path class="squircle tile-edge"/>
+    </symbol>
+
+    <!-- Lucide's open cloud (ISC licence). The marks below sit in its middle; same geometry as MenuBarIcon.swift. -->
+    <symbol id="cloud" viewBox="0 0 24 24"><path class="line" d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></symbol>
+    <symbol id="mark-upload" viewBox="0 0 24 24"><g class="line"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/></g></symbol>
+    <symbol id="mark-check" viewBox="0 0 24 24"><path class="line" d="M8.5 16.8 11 19.3l4.5-4.5"/></symbol>
+    <symbol id="mark-cross" viewBox="0 0 24 24"><g class="line"><path d="m9.5 14.5 5 5"/><path d="m14.5 14.5-5 5"/></g></symbol>
+    <symbol id="mark-pause" viewBox="0 0 24 24"><g class="line"><path d="M10.5 14.5v5"/><path d="M13.5 14.5v5"/></g></symbol>
+    <symbol id="mark-off" viewBox="0 0 24 24"><path class="line" d="m9 19.5 6-6"/></symbol>
+
+    <!-- A glyph on the tile: the 24-unit grid scaled up and centred, as in the app icon. -->
+    <symbol id="tile-glyph" viewBox="-11.95 -9.83 46.7 46.7"></symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1>Drive Sync icon</h1>
+  <p>The app icon, then every state of the menu bar icon. The cloud stays the same and the mark in its middle changes. In the menu bar the icon is 18 pt and takes the menu bar's text colour.</p>
+</header>
+
+<main>
+  <section aria-labelledby="app-title">
+    <h2 id="app-title">App icon</h2>
+    <svg class="app" viewBox="0 0 1024 1024" role="img" aria-label="Drive Sync">
+      <use href="#tile" width="1024" height="1024"/>
+      <g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)">
+        <use href="#cloud" width="24" height="24"/>
+        <use href="#mark-upload" width="24" height="24"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="states-section" aria-labelledby="states-title">
+    <h2 id="states-title">States</h2>
+    <ul class="states">
+      <li>
+        <svg class="tile" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#tile" width="1024" height="1024"/><g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)"><use href="#cloud" width="24" height="24"/><use class="moving" href="#mark-upload" width="24" height="24"/></g></svg>
+        <span class="bars">
+          <span class="bar"><svg viewBox="0 0 24 24" role="img" aria-label="Syncing"><use href="#cloud"/><use class="moving" href="#mark-upload"/></svg></span>
+          <span class="bar dark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloud"/><use class="moving" href="#mark-upload"/></svg></span>
+        </span>
+        <strong>Syncing</strong>
+        <p>The arrow moves up and down while files upload.</p>
+      </li>
+      <li>
+        <svg class="tile" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#tile" width="1024" height="1024"/><g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)"><use href="#cloud" width="24" height="24"/><use href="#mark-check" width="24" height="24"/></g></svg>
+        <span class="bars">
+          <span class="bar"><svg viewBox="0 0 24 24" role="img" aria-label="Up to date"><use href="#cloud"/><use href="#mark-check"/></svg></span>
+          <span class="bar dark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloud"/><use href="#mark-check"/></svg></span>
+        </span>
+        <strong>Up to date</strong>
+        <p>Nothing to sync.</p>
+      </li>
+      <li>
+        <svg class="tile" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#tile" width="1024" height="1024"/><g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)"><use href="#cloud" width="24" height="24"/><use href="#mark-cross" width="24" height="24"/></g></svg>
+        <span class="bars">
+          <span class="bar"><svg viewBox="0 0 24 24" role="img" aria-label="Sync failed"><use href="#cloud"/><use href="#mark-cross"/></svg></span>
+          <span class="bar dark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloud"/><use href="#mark-cross"/></svg></span>
+        </span>
+        <strong>Sync failed</strong>
+        <p>A sync failed, or a folder is missing.</p>
+      </li>
+      <li>
+        <svg class="tile" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#tile" width="1024" height="1024"/><g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)"><use href="#cloud" width="24" height="24"/><use href="#mark-pause" width="24" height="24"/></g></svg>
+        <span class="bars">
+          <span class="bar"><svg viewBox="0 0 24 24" role="img" aria-label="Paused"><use href="#cloud"/><use href="#mark-pause"/></svg></span>
+          <span class="bar dark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloud"/><use href="#mark-pause"/></svg></span>
+        </span>
+        <strong>Paused</strong>
+        <p>All folders are paused.</p>
+      </li>
+      <li>
+        <svg class="tile" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#tile" width="1024" height="1024"/><g class="on-tile" transform="translate(512 512) scale(24) translate(-11.4 -11.5)"><use href="#cloud" width="24" height="24"/><use href="#mark-off" width="24" height="24"/></g></svg>
+        <span class="bars">
+          <span class="bar"><svg viewBox="0 0 24 24" role="img" aria-label="Not set up"><use href="#cloud"/><use href="#mark-off"/></svg></span>
+          <span class="bar dark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloud"/><use href="#mark-off"/></svg></span>
+        </span>
+        <strong>Not set up</strong>
+        <p>No Google client, not signed in, or no folders.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  // Apple-style continuous corners: a superellipse, not a rounded rectangle.
+  function squirclePath(cx, cy, radius, exponent) {
+    const steps = 360;
+    let d = "";
+    for (let i = 0; i < steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
+      const c = Math.cos(t);
+      const s = Math.sin(t);
+      const x = cx + radius * Math.sign(c) * Math.pow(Math.abs(c), 2 / exponent);
+      const y = cy + radius * Math.sign(s) * Math.pow(Math.abs(s), 2 / exponent);
+      d += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return d + "Z";
+  }
+  const tile = squirclePath(512, 512, 412, 5);
+  document.querySelectorAll(".squircle").forEach((path) => path.setAttribute("d", tile));
+</script>
+</body>
+</html>
