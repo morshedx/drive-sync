@@ -1,17 +1,44 @@
-# Drive Sync
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="Drive Sync icon">
+</p>
 
-A small Mac menu bar app. It copies local folders to Google Drive and keeps them up to date.
+<h1 align="center">Drive Sync</h1>
 
-- The app watches each folder. When you add, change or delete a file, the app syncs it in a few seconds.
-- Sync goes one way: from the Mac to Google Drive. Changes on Drive do not come back to the Mac.
-- When you delete a local file, the app moves the Drive copy to the Drive trash. Google keeps it there for 30 days.
-- All folders go into one folder on Drive, named "Drive Sync".
-- The app can see only the files that it made. It cannot see the rest of your Drive.
-- The app is less than 1 MB and needs macOS 13 or later. It has no third-party libraries.
+<p align="center">
+  A tiny Mac menu bar app that keeps your folders backed up to Google Drive.<br>
+  Less than 2 MB, no background services, no third-party libraries.
+</p>
+
+<p align="center">
+  <a href="https://github.com/morshedx/drive-sync/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/morshedx/drive-sync?label=release"></a>
+  <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-informational">
+  <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-informational">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-informational"></a>
+</p>
+
+---
+
+## Why
+
+The official Google Drive app for Mac is about 140 MB and syncs your whole Drive.
+Drive Sync does one job: it copies the folders you choose to Google Drive, and it keeps the copy up to date.
+It lives in the menu bar and uses almost no CPU or battery when nothing changes.
+
+## Features
+
+- **Automatic.** The app watches each folder. When you add, change or delete a file or a folder, it syncs within a few seconds.
+- **Many folders.** Add as many folders as you like. Pause, resume or remove each one from the menu.
+- **One tidy place on Drive.** Every folder goes into one Drive folder named **Drive Sync**.
+- **Safe deletes.** When you delete a local file, the Drive copy goes to the Drive trash. Google keeps it there for 30 days.
+- **Safe when a disk is missing.** If a folder disappears (for example, an external disk is not connected), the app stops that folder and deletes nothing on Drive.
+- **Narrow access.** The app can see only the files that it made. It cannot read the rest of your Drive.
+- **Status at a glance.** The menu bar icon shows the state of all folders.
 
 ## Menu bar icon
 
 The cloud stays the same. The mark in its middle shows the state.
+
+<p align="center"><img src="docs/states.png" width="760" alt="Menu bar icon states: syncing, up to date, sync failed, paused, not set up"></p>
 
 | Mark | State |
 |---|---|
@@ -21,65 +48,149 @@ The cloud stays the same. The mark in its middle shows the state.
 | Pause bars | All folders are paused |
 | Slash | Not set up |
 
-## Build
+## Requirements
+
+- macOS 13 Ventura or later, on Apple silicon or Intel.
+- A Google account.
+- A Google Cloud OAuth client of your own (free, about 5 minutes; see [Set up](#set-up)).
+  Drive Sync does not ship shared Google credentials, so your access stays under your own control.
+
+## Install
+
+1. Download the latest `DriveSync-<version>.zip` from [Releases](https://github.com/morshedx/drive-sync/releases/latest).
+2. Open the zip and move **DriveSync.app** to the Applications folder.
+3. Open the app.
+
+Current releases are not notarized by Apple. The first time you open the app, macOS says that it cannot check the app for malicious software. To open it:
+
+1. Open **System Settings → Privacy & Security**.
+2. Scroll down and select **Open Anyway** next to DriveSync.
+3. Confirm with your password or Touch ID.
+
+You do this once. You can also run this command in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/DriveSync.app
+```
+
+Each release lists the SHA-256 checksum of its zip, so you can check the download.
+
+## Set up
+
+### 1. Make a Google OAuth client (once)
+
+1. Open <https://console.cloud.google.com/> and select a project, or make a new one.
+2. Open **APIs & Services → Library**, find **Google Drive API**, and select **Enable**.
+3. Open **Google Auth Platform** (the OAuth consent screen).
+   1. If it shows **Get started**, enter an app name and your email, select **External**, and finish the steps.
+   2. Under **Data Access**, add the scope `https://www.googleapis.com/auth/drive.file`.
+   3. Under **Audience**, select **Publish app**, so the status is **In production**.
+      In "Testing", Google signs you out every 7 days.
+4. Under **Clients**, select **Create client**, choose **Desktop app**, and select **Create**.
+5. Copy the **Client ID** and the **Client secret**. Google may show the secret only once, so you can also select **Download JSON**.
+
+### 2. Connect the app
+
+1. Select the cloud icon in the menu bar, then **1. Set Google Client…**. Paste the client ID and the secret.
+2. Select **2. Sign In with Google…** and sign in in your browser.
+   Google shows "Google hasn't verified this app", because the client is your own. Select **Advanced → Go to (your app name)**.
+3. Select **3. Add Folder…** and choose a folder.
+
+The app starts to sync at once. Turn on **Launch at Login** in the menu to start it with your Mac.
+
+## How sync works
+
+| You do this on the Mac | Drive Sync does this on Drive |
+|---|---|
+| Add a file or a folder | Uploads it |
+| Change a file | Uploads the new version |
+| Delete a file or a folder | Moves the Drive copy to the Drive trash |
+| Rename or move a file | Moves the old copy to the trash and uploads the file again |
+| Remove a folder from Drive Sync | Nothing. The Drive copy stays. |
+
+- Sync goes one way, from the Mac to Drive. Changes that you make on Drive do not come back to the Mac.
+- The app skips hidden files (for example, `.DS_Store`) and symbolic links.
+- A folder cannot be inside another folder on the list, and it cannot hold one. This stops double uploads.
+- The app also syncs every 10 minutes, after the Mac wakes, and when the network comes back.
+
+## Privacy and security
+
+- **No server.** The app talks only to Google: `accounts.google.com`, `oauth2.googleapis.com` and `www.googleapis.com`.
+- **No analytics, no tracking.**
+- **Narrow scope.** The app asks only for `drive.file`. With it, the app can see and change only the files and folders it made.
+- **Keychain.** The OAuth client and the sign-in token are stored in your login Keychain.
+- **Sign out** in the menu revokes the token at Google and removes it from the Keychain.
+
+## Limits
+
+- One-way sync only (Mac → Drive).
+- A rename is uploaded again. It is not a move on Drive.
+- A large file is sent in one request. If the network drops, the upload starts again at the next sync.
+- You cannot choose a different Drive folder. All folders go into **Drive Sync**.
+
+## Build from source
 
 You need macOS 13 or later and the Xcode Command Line Tools (Swift 5.9 or later).
 
-1. Clone this repository and open a terminal in its folder.
-2. Run `sh scripts/build.sh --install`.
-3. Open `/Applications/DriveSync.app`. A cloud icon shows in the menu bar.
+```sh
+git clone https://github.com/morshedx/drive-sync.git
+cd drive-sync
+sh scripts/build.sh --install   # builds build/DriveSync.app and copies it to /Applications
+```
 
-There is no prebuilt download yet. Each user makes their own Google OAuth client (see below), so no Google credentials ship with the app.
+`scripts/build.sh` signs with your "Apple Development" certificate if you have one, so the Keychain keeps trusting the app after each rebuild.
+Without a certificate it signs ad hoc, and macOS asks again for Keychain access after a rebuild.
 
-Without `--install`, the script puts the app in `build/DriveSync.app`.
+| Variable | Effect |
+|---|---|
+| `UNIVERSAL=1` | Builds for Apple silicon and Intel |
+| `VERSION=1.2.0` | Sets the version |
+| `BUILD_NUMBER=42` | Sets the build number |
+| `SIGN_IDENTITY="…"` | Signs with another certificate |
 
-## Make a Google OAuth client (once)
+## Releases
 
-The app needs its own OAuth client from Google. This takes about 5 minutes.
+The [Release workflow](.github/workflows/release.yml) builds a universal app and publishes it on GitHub.
 
-1. Open <https://console.cloud.google.com/> and make a new project.
-2. Go to **APIs & Services → Library**. Find **Google Drive API** and select **Enable**.
-3. Go to **APIs & Services → OAuth consent screen** (in new consoles: **Google Auth Platform**).
-   1. Select **External** as the user type.
-   2. Type an app name, for example "Drive Sync", and your email.
-   3. Add the scope `https://www.googleapis.com/auth/drive.file`.
-   4. Set the publishing status to **In production**. If it stays in "Testing", Google signs you out every 7 days.
-4. Go to **Credentials → Create credentials → OAuth client ID**.
-   1. Select **Desktop app** as the type.
-   2. Copy the client ID and the client secret.
+1. Push a version tag:
+   ```sh
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+2. The workflow builds the app, makes `DriveSync-1.0.0.zip` and its SHA-256 file, and publishes the release.
 
-When you sign in, Google can show "Google hasn't verified this app". This is normal for your own client. Select **Advanced → Go to Drive Sync**.
+You can also start it from the **Actions** tab with a version number.
 
-## Set up the app
+**Notarization (optional).** With an Apple Developer Program membership, add these repository secrets. The same workflow then signs with Developer ID, notarizes and staples the app, and macOS opens it without a warning.
 
-1. Select the cloud icon, then **1. Set Google Client…**. Paste the client ID and the secret.
-2. Select **2. Sign In with Google…**. Sign in in the browser, then go back to the app.
-3. Select **3. Add Folder…** and choose a folder.
+| Secret | Value |
+|---|---|
+| `DEVELOPER_ID_P12_BASE64` | Your "Developer ID Application" certificate (`.p12`), base64 |
+| `DEVELOPER_ID_P12_PASSWORD` | The password of the `.p12` file |
+| `NOTARY_KEY_P8_BASE64` | An App Store Connect API key (`.p8`), base64 |
+| `NOTARY_KEY_ID` | The key ID |
+| `NOTARY_ISSUER_ID` | The issuer ID |
 
-Add more folders with **Add Folder…**. Each folder has a submenu: open it, open it on Drive, sync now, pause, or remove it.
-When you remove a folder, the app stops syncing it. The app deletes nothing, on the Mac or on Drive.
+## Project layout
 
-## Rules
+```
+Sources/DriveSync/   the app (Swift, AppKit)
+  SyncEngine.swift     one-way mirror of one folder
+  DriveClient.swift    Google Drive v3: folders, resumable uploads, trash
+  GoogleAuth.swift     OAuth 2.0 with PKCE and a loopback redirect
+  FolderWatcher.swift  FSEvents
+  AppController.swift  menu bar item and menu
+  MenuBarIcon.swift    the menu bar icon and its states
+  Tokens.swift         every UI colour, font, size and space
+Resources/           Info.plist and the app icon
+design/              menu mockup, app icon and icon states (HTML)
+scripts/             build, icon and token-check scripts
+```
 
-- The app skips hidden files, for example `.DS_Store`, and symbolic links.
-- A folder cannot be inside a folder that is already on the list, and it cannot hold one.
-- If a folder is missing (for example, its disk is not connected), the app stops that folder. It does not delete anything on Drive.
-- The app also syncs every 10 minutes, after the Mac wakes, and when the network comes back.
-
-## Technical notes
-
-- Sources are in `Sources/DriveSync/`. There are no third-party libraries.
-- Sign-in uses OAuth 2.0 with a loopback redirect and PKCE. The client and the refresh token are stored in the login Keychain.
-- Sync state is stored as JSON in `~/Library/Application Support/DriveSync/`, one file for each folder.
-- The folder list is stored in the app's user defaults (`dev.omuk.drivesync`).
-- A rename is a delete (to the Drive trash) plus a new upload.
-- The build signs the app with your "Apple Development" certificate, so the Keychain trusts each new build. To use another certificate, set `SIGN_IDENTITY`. If no certificate is found, the build signs ad hoc, and macOS asks for Keychain access again after each rebuild.
-- `scripts/check-tokens.sh` fails the build when a colour, font, size or symbol literal appears outside `Tokens.swift`.
-- The menu design is in `design/menubar.html`. The app icon and the menu bar icon states are in `design/app-icon.html`.
-- `scripts/make-icon.sh` renders `design/app-icon.html` to `Resources/AppIcon.icns` with headless Google Chrome.
+`scripts/check-tokens.sh` runs on every build. It fails when a colour, font or size value appears outside `Tokens.swift`.
 
 ## Licence and credits
 
-- Drive Sync is released under the MIT licence. See `LICENSE`.
-- The cloud and arrow icon is based on `cloud-upload` from [Lucide](https://lucide.dev) (ISC licence, copyright Lucide Contributors).
+- Drive Sync is released under the [MIT licence](LICENSE).
+- The cloud icon is based on `cloud-upload` from [Lucide](https://lucide.dev) (ISC licence, copyright Lucide Contributors).
 - Drive Sync is not made by, affiliated with, or endorsed by Google. Google Drive is a trademark of Google LLC.
