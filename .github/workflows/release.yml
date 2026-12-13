@@ -7,7 +7,9 @@
 # That section becomes the release notes.
 #
 # The release is a draft: download and check it, then select Publish on GitHub.
-# Versions that start with 0. are marked as a pre-release.
+# When published, it becomes the "Latest" release, 0.x included: the README's download
+# links and GitHub's sidebar show only the Latest release. To publish a test build instead,
+# tick "Set as a pre-release" on GitHub before you select Publish.
 #
 # Signing:
 #   - Without Developer ID secrets, the app is signed ad hoc. macOS asks the user to
@@ -150,13 +152,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flags=(--draft)
-          case "$VERSION" in 0.*) flags+=(--prerelease) ;; esac
           gh release create "v$VERSION" "$ZIP" "$ZIP.sha256" \
             --title "Drive Sync $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
             --target "$GITHUB_SHA" \
-            "${flags[@]}"
+            --draft
           echo "Draft ready: check it, then select Publish at https://github.com/${GITHUB_REPOSITORY}/releases" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the signing keychain

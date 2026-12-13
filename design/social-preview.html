@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Sync social preview</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  /* The card is the page: GitHub shows it at 1280 × 640 (docs/social-preview.png). */
+  body {
+    margin: 0;
+    width: var(--size-social-width);
+    height: var(--size-social-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 0 var(--space-social-edge);
+    background: linear-gradient(var(--color-social-top), var(--color-social-bottom));
+    font-family: var(--font-ui);
+    color: var(--color-ink);
+  }
+  body > img { width: var(--size-social-icon); height: var(--size-social-icon); flex: none; }
+  main { width: var(--size-social-copy); }
+  h1 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-social-title);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    color: var(--color-social-title);
+  }
+  p {
+    margin: 0 0 var(--space-7);
+    font-size: var(--text-social-lead);
+    line-height: var(--leading-ui);
+    color: var(--color-ink-muted);
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  li {
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-social-fact);
+    background: var(--color-social-fact);
+    font-size: var(--text-social-fact);
+    font-weight: var(--weight-semibold);
+    color: var(--color-social-title);
+  }
+</style>
+</head>
+<body>
+  <img src="../docs/icon.png" alt="">
+  <main>
+    <h1>Drive Sync</h1>
+    <p>Back up Mac folders to Google Drive, automatically, from the menu bar.</p>
+    <ul>
+      <li>Under 2 MB</li>
+      <li>Free and open source</li>
+      <li>Apple silicon and Intel</li>
+    </ul>
+  </main>
+</body>
+</html>

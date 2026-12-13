@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/morshedx/drive-sync/releases/latest"><b>Download for Mac</b></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/morshedx/drive-sync/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/morshedx/drive-sync?label=release"></a>
   <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-informational">
   <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-informational">
@@ -18,11 +22,32 @@
 
 ---
 
+**Drive Sync is a lightweight Google Drive sync app for Mac.** It watches the folders you choose
+and backs them up to Google Drive automatically: a new, changed or deleted file reaches Drive within seconds.
+It is free and open source, written in Swift and AppKit, and runs on Apple silicon and Intel Macs with macOS 13 or later.
+
 ## Why
 
 The official Google Drive app for Mac is about 140 MB and syncs your whole Drive.
 Drive Sync does one job: it copies the folders you choose to Google Drive, and it keeps the copy up to date.
 It lives in the menu bar and uses almost no CPU or battery when nothing changes.
+
+## A lightweight alternative to Google Drive for desktop
+
+Drive Sync is for people who only want a few Mac folders backed up to Google Drive, for example
+Documents, a projects folder or an external disk, without the full Google Drive for desktop app,
+a paid client such as Insync, or a command-line tool such as rclone.
+
+| | Drive Sync | Google Drive for desktop |
+|---|---|---|
+| App size | Less than 2 MB | About 140 MB |
+| What it syncs | Only the folders you choose | Your whole Drive, or chosen folders |
+| Direction | One way: Mac → Drive | Two ways |
+| Access to your Drive | Only the files it made (`drive.file`) | All of your Drive |
+| Runs as | One menu bar app | An app with background services and a file system extension |
+| Source code | Open source (MIT) | Closed |
+
+Choose Google Drive for desktop if you need two-way sync, files on demand, or shared drives.
 
 ## Features
 
@@ -151,7 +176,7 @@ Without a certificate it signs ad hoc, and macOS asks again for Keychain access 
 ## Releases
 
 The [Release workflow](.github/workflows/release.yml) builds a universal app and makes a draft release on GitHub.
-Versions follow [Semantic Versioning](https://semver.org/). Versions before 1.0.0 are marked as a pre-release.
+Versions follow [Semantic Versioning](https://semver.org/). A published release becomes the **Latest** release, which the download links above use.
 
 1. Test the release build: add, change, rename and delete files, disconnect a disk, sign out and in.
 2. In [CHANGELOG.md](CHANGELOG.md), rename "Unreleased" to the version and the date, for example `## [0.1.0] - 2026-12-20`. Commit and push.
