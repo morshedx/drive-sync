@@ -1,7 +1,13 @@
-# Builds Drive Sync and publishes a GitHub Release.
+# Builds Drive Sync and makes a draft GitHub Release.
 #
-# Start it by pushing a tag (git tag v1.0.0 && git push origin v1.0.0),
+# Start it by pushing a tag (git tag -a v0.1.0 -m "Drive Sync 0.1.0" && git push origin v0.1.0),
 # or from the Actions tab with a version number.
+#
+# CHANGELOG.md must have a section for the version ("## [0.1.0] - 2026-12-20").
+# That section becomes the release notes.
+#
+# The release is a draft: download and check it, then select Publish on GitHub.
+# Versions that start with 0. are marked as a pre-release.
 #
 # Signing:
 #   - Without Developer ID secrets, the app is signed ad hoc. macOS asks the user to
@@ -58,6 +64,18 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "ZIP=DriveSync-$version.zip" >> "$GITHUB_ENV"
 
+      - name: Read the changelog
+        run: |
+          awk -v heading="## [$VERSION]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/changes.md"
+          if [ ! -s "$RUNNER_TEMP/changes.md" ]; then
+            echo "CHANGELOG.md has no section \"## [$VERSION]\". Add it, then tag again." >&2
+            exit 1
+          fi
+
       - name: Import the Developer ID certificate
         if: env.HAS_DEVELOPER_ID == 'true'
         env:
@@ -107,6 +125,9 @@ jobs:
       - name: Write the release notes
         run: |
           {
+            echo "## What's new"
+            cat "$RUNNER_TEMP/changes.md"
+            echo
             echo "## Install"
             echo
             echo "1. Download \`$ZIP\` and open it."
@@ -125,14 +146,18 @@ jobs:
             echo "SHA-256: \`$(cut -d' ' -f1 "$ZIP.sha256")\`"
           } > "$RUNNER_TEMP/notes.md"
 
-      - name: Publish the release
+      - name: Make the draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          flags=(--draft)
+          case "$VERSION" in 0.*) flags+=(--prerelease) ;; esac
           gh release create "v$VERSION" "$ZIP" "$ZIP.sha256" \
             --title "Drive Sync $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            --target "$GITHUB_SHA"
+            --target "$GITHUB_SHA" \
+            "${flags[@]}"
+          echo "Draft ready: check it, then select Publish at https://github.com/${GITHUB_REPOSITORY}/releases" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the signing keychain
         if: always() && env.HAS_DEVELOPER_ID == 'true'

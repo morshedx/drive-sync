@@ -150,16 +150,21 @@ Without a certificate it signs ad hoc, and macOS asks again for Keychain access 
 
 ## Releases
 
-The [Release workflow](.github/workflows/release.yml) builds a universal app and publishes it on GitHub.
+The [Release workflow](.github/workflows/release.yml) builds a universal app and makes a draft release on GitHub.
+Versions follow [Semantic Versioning](https://semver.org/). Versions before 1.0.0 are marked as a pre-release.
 
-1. Push a version tag:
+1. Test the release build: add, change, rename and delete files, disconnect a disk, sign out and in.
+2. In [CHANGELOG.md](CHANGELOG.md), rename "Unreleased" to the version and the date, for example `## [0.1.0] - 2026-12-20`. Commit and push.
+3. Push an annotated tag:
    ```sh
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag -a v0.1.0 -m "Drive Sync 0.1.0"
+   git push origin v0.1.0
    ```
-2. The workflow builds the app, makes `DriveSync-1.0.0.zip` and its SHA-256 file, and publishes the release.
+4. The workflow builds the app, makes `DriveSync-0.1.0.zip` and its SHA-256 file, and makes a **draft** release. The changelog section becomes the release notes.
+5. Download the draft's zip in a fresh macOS user account. Check the SHA-256, open the app, set it up and sync a folder.
+6. On GitHub, open the draft and select **Publish release**.
 
-You can also start it from the **Actions** tab with a version number.
+You can also start the workflow from the **Actions** tab with a version number.
 
 **Notarization (optional).** With an Apple Developer Program membership, add these repository secrets. The same workflow then signs with Developer ID, notarizes and staples the app, and macOS opens it without a warning.
 
