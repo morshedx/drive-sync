@@ -8,6 +8,8 @@ The release workflow copies that section into the release notes.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 First public version.
 
 ### Added
